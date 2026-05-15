@@ -1,0 +1,6 @@
+channels_dir: ./channels
+gui:
+  default_channel: ''
+  theme: system
+  auto_start_monitor: false
+  show_guide: false

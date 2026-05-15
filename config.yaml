@@ -1,0 +1,79 @@
+# ============================================================
+#  Radiko Tool - Configuration
+# ============================================================
+
+# --- Radiko / yt-dlp settings ---
+radiko:
+  # URL của chương trình cần monitor (trang chương trình hoặc tập cụ thể)
+  program_url: "https://radiko.jp/#!/ts/QRR/..."
+  # Cookie file cho tài khoản premium (export từ browser, dùng EditThisCookie extension)
+  # Để trống nếu chương trình free
+  cookie_file: ""
+  # Khoảng thời gian kiểm tra tập mới (giây)
+  check_interval_seconds: 3600  # 1 giờ
+
+# --- Paths ---
+paths:
+  # Thư mục chứa file nhạc BGM
+  music_dir: "./music"
+  # Thư mục output video
+  output_dir: "./output"
+  # File lưu lịch sử BGM đã dùng (tránh trùng lặp)
+  bgm_history_file: "./bgm_history.json"
+  # Thư mục tạm (tự động xóa sau khi xong)
+  temp_dir: "./temp"
+
+# --- Thumbnail settings ---
+thumbnail:
+  # Độ rộng/cao thumbnail (phù hợp 1920x1080)
+  width: 1920
+  height: 1080
+  # Tên chương trình hiển thị (dòng nhỏ bên dưới date)
+  program_name: "FUTURE"
+  # Tên kênh/logo text (góc phải trên)
+  channel_name: "チュウモリ"
+  # Hashtag hiển thị (góc phải dưới)
+  hashtag: "#むかいの喋り方"
+  # Màu chính (hex) - nền tím
+  bg_color_outer: "#0a0020"
+  bg_color_inner: "#4a0080"
+  # Màu starburst rays
+  ray_color: "#7a10c0"
+  # Số lượng tia starburst
+  ray_count: 40
+  # Font chữ (để trống = dùng default DejaVu/system font)
+  font_path: ""
+
+# --- BGM settings ---
+bgm:
+  # Độ dài clip BGM (giây) - random trong khoảng này
+  min_duration: 50
+  max_duration: 55
+  # Volume BGM so với main audio (dB, âm = nhỏ hơn)
+  volume_db: -15
+  # Định dạng file nhạc được hỗ trợ
+  extensions:
+    - ".mp3"
+    - ".wav"
+    - ".flac"
+    - ".m4a"
+    - ".aac"
+
+# --- Video output settings ---
+video:
+  width: 1920
+  height: 1080
+  fps: 1
+  video_codec: "libx264"
+  audio_codec: "aac"
+  audio_bitrate: "192k"
+  video_preset: "fast"
+  # Format tên file output (strftime + {title})
+  output_filename_format: "{date}_{title}.mp4"
+
+# --- Monitor settings ---
+monitor:
+  # Bật/tắt chế độ tự động theo dõi
+  enabled: false
+  # Log file
+  log_file: "./radiko_tool.log"

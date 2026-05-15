@@ -1,0 +1,44 @@
+name: Chuumori - Future
+radiko:
+  program_url: https://radiko.jp/#!/ts/QRR/...
+  cookie_file: ''
+  check_interval_seconds: 3600
+paths:
+  music_dir: ./channels/example_chuumori/music
+  output_dir: ./channels/example_chuumori/output
+  bgm_history_file: ./channels/example_chuumori/bgm_history.json
+  temp_dir: ./channels/example_chuumori/temp
+thumbnail:
+  width: 1920
+  height: 1080
+  program_name: FUTURE
+  channel_name: チュウモリ
+  hashtag: '#むかいの喋り方'
+  bg_color_outer: '#0a0020'
+  bg_color_inner: '#4a0080'
+  ray_color: '#7a10c0'
+  ray_count: 40
+  font_path: ''
+  overlay_image: ''
+bgm:
+  min_duration: 46
+  max_duration: 58
+  volume_db: -15
+  extensions:
+  - .mp3
+  - .wav
+  - .flac
+  - .m4a
+  - .aac
+video:
+  width: 1920
+  height: 1080
+  fps: 1
+  video_codec: libx264
+  audio_codec: aac
+  audio_bitrate: 192k
+  video_preset: fast
+  output_filename_format: '{date}_{title}.mp4'
+monitor:
+  enabled: false
+  log_file: ./channels/example_chuumori/radiko_tool.log

@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -m py_compile gui.py gui_app/main_window.py gui_app/process_panel.py gui_app/channel_sidebar.py gui_app/channel_editor.py)",
+      "Bash(python3 -m py_compile gui.py gui_app/main_window.py gui_app/process_panel.py)",
+      "Bash(python3 -m py_compile gui_app/main_window.py gui_app/channel_editor.py gui_app/process_panel.py)"
+    ]
+  }
+}

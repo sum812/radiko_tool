@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(chmod +x /home/lentronghieu/Desktop/workspaces/radiko_tool/setup.sh /home/lentronghieu/Desktop/workspaces/radiko_tool/run_gui.sh)",
+      "Bash(python3 -m py_compile src/pipeline.py src/channel.py src/bgm_manager.py main.py gui.py gui_app/__init__.py gui_app/workers.py gui_app/log_viewer.py gui_app/channel_editor.py gui_app/channel_sidebar.py gui_app/process_panel.py gui_app/main_window.py)",
+      "Bash(python3 -m py_compile gui_app/process_panel.py gui_app/channel_editor.py gui_app/channel_sidebar.py gui_app/main_window.py)",
+      "Bash(python3 -m py_compile gui_app/process_panel.py gui_app/main_window.py)"
+    ]
+  }
+}
