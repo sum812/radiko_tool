@@ -4,7 +4,11 @@
       "Bash(chmod +x /home/lentronghieu/Desktop/workspaces/radiko_tool/setup.sh /home/lentronghieu/Desktop/workspaces/radiko_tool/run_gui.sh)",
       "Bash(python3 -m py_compile src/pipeline.py src/channel.py src/bgm_manager.py main.py gui.py gui_app/__init__.py gui_app/workers.py gui_app/log_viewer.py gui_app/channel_editor.py gui_app/channel_sidebar.py gui_app/process_panel.py gui_app/main_window.py)",
       "Bash(python3 -m py_compile gui_app/process_panel.py gui_app/channel_editor.py gui_app/channel_sidebar.py gui_app/main_window.py)",
-      "Bash(python3 -m py_compile gui_app/process_panel.py gui_app/main_window.py)"
+      "Bash(python3 -m py_compile gui_app/process_panel.py gui_app/main_window.py)",
+      "Bash(powershell -Command \"Test-Path 'C:\\\\Users\\\\trong\\\\Desktop\\\\workspaces\\\\radiko_tool'\")",
+      "Bash(powershell -Command \"& 'C:\\\\Windows\\\\System32\\\\ffmpeg.exe' -version 2>&1 | Select-Object -First 2\")",
+      "Bash(powershell -Command \"python --version; python -c 'import venv; print\\(\\\\\"venv OK\\\\\"\\)' 2>&1\")",
+      "Bash(powershell -Command \"py --version 2>&1; python3 --version 2>&1\")"
     ]
   }
 }

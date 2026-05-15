@@ -3,6 +3,7 @@ REM ============================================================
 REM  Radiko Tool - Setup Script (Windows)
 REM ============================================================
 
+chcp 65001 >nul 2>&1
 setlocal
 cd /d "%~dp0"
 
@@ -10,25 +11,28 @@ echo === Radiko Tool Setup ===
 echo.
 
 REM --- Python ---
-where python >nul 2>&1
+python --version >nul 2>&1
 if errorlevel 1 (
-    echo [ERROR] Python not found. Install from https://python.org
+    echo [ERROR] Python not found. Install from https://www.python.org/downloads/
+    echo         Make sure to tick "Add Python to PATH" during installation.
     pause
     exit /b 1
 )
-for /f "tokens=*" %%v in ('python --version') do echo [OK] %%v
+for /f "tokens=*" %%v in ('python --version 2^>^&1') do echo [OK] %%v
 
 REM --- ffmpeg ---
-where ffmpeg >nul 2>&1
+ffmpeg -version >nul 2>&1
 if errorlevel 1 (
-    echo [WARN] ffmpeg not found.
-    echo Trying winget install ffmpeg...
-    winget install --silent --accept-source-agreements --accept-package-agreements Gyan.FFmpeg
-    where ffmpeg >nul 2>&1
+    echo [WARN] ffmpeg not found. Trying to install automatically...
+    echo.
+    call :try_install_ffmpeg
+    ffmpeg -version >nul 2>&1
     if errorlevel 1 (
-        echo [ERROR] Vẫn không thấy ffmpeg. Cài thủ công:
-        echo   1. Download from https://ffmpeg.org/download.html
-        echo   2. Add bin\ folder to PATH
+        echo [ERROR] ffmpeg still not found. Please install manually:
+        echo   1. Download: https://www.gyan.dev/ffmpeg/builds/ (ffmpeg-release-essentials.zip^)
+        echo   2. Extract and copy ffmpeg.exe to C:\Windows\System32\
+        echo      OR add the bin\ folder to your PATH, then restart terminal
+        echo   3. Re-run this setup script
         pause
         exit /b 1
     )
@@ -74,3 +78,25 @@ echo   2. Or CLI:     .venv\Scripts\python.exe main.py --list-channels
 echo   3. New chan:   .venv\Scripts\python.exe main.py --create-channel "My Show"
 echo.
 pause
+goto :eof
+
+:try_install_ffmpeg
+where winget >nul 2>&1
+if not errorlevel 1 (
+    echo [INFO] Installing ffmpeg via winget...
+    winget install --silent --accept-source-agreements --accept-package-agreements Gyan.FFmpeg
+    exit /b 0
+)
+where choco >nul 2>&1
+if not errorlevel 1 (
+    echo [INFO] Installing ffmpeg via chocolatey...
+    choco install ffmpeg -y
+    exit /b 0
+)
+where scoop >nul 2>&1
+if not errorlevel 1 (
+    echo [INFO] Installing ffmpeg via scoop...
+    scoop install ffmpeg
+    exit /b 0
+)
+exit /b 1

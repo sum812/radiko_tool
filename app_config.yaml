@@ -3,4 +3,4 @@ gui:
   default_channel: ''
   theme: system
   auto_start_monitor: false
-  show_guide: false
+  show_guide: true
